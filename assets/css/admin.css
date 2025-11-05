@@ -1,0 +1,7 @@
+#ms-panel { padding: 18px; background: #fff; border: 1px solid #e5e5e5; border-radius: 6px; max-width: 900px; }
+#ms-start-btn.disabled { opacity: 0.5; cursor: not-allowed; }
+.ms-protect { position: relative; display:inline-block; }
+.ms-protect .cover { position:absolute; inset:0; background:rgba(255,255,255,0.7); display:flex; align-items:center; justify-content:center; font-weight:bold; color:#333; }
+.ms-protect.locked .cover { display:flex; }
+.ms-protect:not(.locked) .cover { display:none; }
+.ms-status { margin-top:12px; font-family: monospace; white-space:pre-wrap; }

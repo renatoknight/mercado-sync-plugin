@@ -1,13 +1,11 @@
 <?php
 /**
- * Plugin Name: Mercado Sync for WooCommerce
- * Description: Integra produtos e pedidos entre WooCommerce e Mercado Livre. (sincronização ML → Woo incluída)
- * Version: 1.1.0
+ * Plugin Name: Mercado Sync for WooCommerce (v2)
+ * Description: Integra Mercado Livre → WooCommerce com sincronização em blocos, monitoramento e controles no admin.
+ * Version: 2.0.0
  * Author: Renato de Jesus
  * Text Domain: mercado-sync-plugin
- * Domain Path: /languages
  */
-
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 define( 'MERCADO_SYNC_PATH', plugin_dir_path( __FILE__ ) );
@@ -21,7 +19,6 @@ require_once MERCADO_SYNC_PATH . 'includes/class-admin-page.php';
 require_once MERCADO_SYNC_PATH . 'includes/class-oauth-handler.php';
 
 add_action( 'plugins_loaded', function() {
-    // Inicializa handlers principais
     if ( class_exists('Mercado_Sync_OAuth_Handler') ) {
         new Mercado_Sync_OAuth_Handler();
     }

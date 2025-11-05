@@ -1,7 +1,6 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
 <div class="wrap">
-    <h1>Configurações do Mercado Sync</h1>
-
+    <h1>Mercado Sync — Configurações</h1>
     <form method="post" action="options.php">
         <?php settings_fields( 'mercado_sync_options' ); ?>
         <table class="form-table">
@@ -13,30 +12,50 @@
                 <th scope="row">Client Secret</th>
                 <td><input type="text" name="mercado_sync_client_secret" value="<?php echo esc_attr( get_option('mercado_sync_client_secret') ); ?>" size="50" /></td>
             </tr>
+            <tr valign="top">
+                <th scope="row">Tamanho do lote (itens por rodada)</th>
+                <td><input type="number" name="mercado_sync_batch_size" value="<?php echo esc_attr( get_option('mercado_sync_batch_size', 200) ); ?>" min="50" max="500" /></td>
+            </tr>
         </table>
         <?php submit_button('Salvar Configurações'); ?>
     </form>
 
     <hr>
 
-    <?php if ( get_option('mercado_sync_access_token') ) : ?>
-        <p><strong>Conta Mercado Livre conectada.</strong></p>
+    <div id="ms-panel">
+        <h2>Sincronização Mercado Livre → WooCommerce</h2>
         <p>
-            <form method="post" action="<?php echo admin_url('admin-post.php'); ?>" style="display:inline;">
-                <input type="hidden" name="action" value="mercado_sync_run_ml_to_woo">
-                <?php submit_button('Rodar sincronização Mercado Livre → WooCommerce', 'primary', 'submit', false); ?>
-            </form>
+            <span class="ms-protect" id="ms-protect">
+                <button id="ms-start-btn" class="button button-primary">Rodar sincronização Mercado Livre → WooCommerce</button>
+                <div class="cover">Protegido — marque a caixa para liberar</div>
+            </span>
+            &nbsp;
+            <button id="ms-stop-btn" class="button" disabled>Parar sincronização</button>
         </p>
-    <?php else : ?>
-        <a href="<?php echo esc_url( Mercado_Sync_OAuth_Handler::get_auth_url() ); ?>" class="button button-primary">
-            Conectar com Mercado Livre
-        </a>
-    <?php endif; ?>
 
-    <?php if ( isset($_GET['sync']) && $_GET['sync'] === 'ml-to-woo-done' ) : ?>
-        <div class="updated"><p>Sincronização ML → Woo finalizada.</p></div>
-    <?php endif; ?>
+        <p>
+            <label><input type="checkbox" id="ms-force-restart" /> Marcar para permitir reiniciar operação em andamento</label>
+        </p>
 
-    <h2>Logs</h2>
-    <p>Os logs ficam em <code>/wp-content/uploads/mercado-sync.log</code>. Para depurar, habilite WP_DEBUG em <code>wp-config.php</code>.</p>
+        <div class="ms-status">
+            <strong>Status:</strong> Running: <span id="ms-status-running">-</span><br/>
+            <strong>Offset:</strong> <span id="ms-offset">-</span><br/>
+            <strong>Total processados:</strong> <span id="ms-processed">-</span><br/>
+            <strong>Última mensagem:</strong> <span id="ms-last">-</span><br/>
+        </div>
+
+        <h3>Logs</h3>
+        <p>Arquivo de logs: <code>/wp-content/uploads/mercado-sync.log</code></p>
+    </div>
 </div>
+<script>
+(function(){
+    document.addEventListener('DOMContentLoaded', function(){
+        var protect = document.getElementById('ms-protect');
+        var checkbox = document.getElementById('ms-force-restart');
+        function toggleCover(){ if (checkbox.checked){ protect.classList.remove('locked'); } else { protect.classList.add('locked'); } }
+        protect.classList.add('locked');
+        checkbox.addEventListener('change', toggleCover);
+    });
+})();
+</script>

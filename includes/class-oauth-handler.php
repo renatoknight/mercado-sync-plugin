@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 class Mercado_Sync_OAuth_Handler {
 
-    const AUTH_URL   = 'https://auth.mercadolibre.com.ar/authorization';
+    const AUTH_URL   = 'https://auth.mercadolivre.com.br/authorization';
     const TOKEN_URL  = 'https://api.mercadolibre.com/oauth/token';
 
     public function __construct() {
@@ -56,7 +56,7 @@ class Mercado_Sync_OAuth_Handler {
 
     public static function refresh_token_if_needed() {
         $expires = get_option( 'mercado_sync_token_expires' );
-        if ( ! $expires || time() < $expires - 300 ) return; // se ainda estiver válido, não atualiza
+        if ( ! $expires || time() < $expires - 300 ) return;
 
         $refresh_token = get_option( 'mercado_sync_refresh_token' );
         $client_id     = get_option( 'mercado_sync_client_id' );
